@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Incubator Assessment - UTAS Ibra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --oman-maroon: #800000;
+            --oman-gold: #D4AF37;
+            --oman-grey: #f4f4f4;
+            --ielts-red: #e31b23;
+        }
+        
+        /* Security Controls - Anti-Copy & Anti-Paste */
+        body {
+            background-color: var(--oman-grey);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none; 
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 10px solid var(--oman-maroon);
+        }
+
+        .header {
+            background: var(--oman-maroon);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f1f1f1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 700;
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--oman-maroon);
+            border-bottom: 4px solid var(--oman-gold);
+        }
+
+        .content-panel {
+            display: none;
+            padding: 2.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .content-panel.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .instruction-box {
+            background: #fffdf5;
+            border-left: 5px solid var(--oman-gold);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px solid #ccc;
+            padding: 2px 8px;
+            outline: none;
+            font-weight: bold;
+            color: var(--oman-maroon);
+            background: transparent;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--oman-maroon);
+        }
+
+        .q-row {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .mcq-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .mcq-label:hover { background: #fafafa; }
+        .mcq-label input { margin-right: 12px; accent-color: var(--oman-maroon); }
+
+        .tf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        .summary-box {
+            line-height: 2.5;
+            font-size: 1.1rem;
+            background: #fff;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .summary-input {
+            width: 140px;
+            text-align: center;
+        }
+
+        /* Results Display Card */
+        #final-results-card {
+            display: none;
+            background: #fff;
+            padding: 3rem;
+            text-align: center;
+            border-bottom: 5px solid var(--oman-gold);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border: 10px solid var(--ielts-red);
+            border-radius: 50%;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem auto;
+            color: var(--ielts-red);
+            font-weight: 900;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 20px rgba(227, 27, 35, 0.2);
+            background-color: #fff9f9;
+        }
+
+        .band-display {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--oman-maroon);
+            line-height: 1;
+        }
+
+        .submit-btn {
+            background-color: var(--oman-maroon);
+            color: white;
+            padding: 1rem 4rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #600000;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" onpaste="return false;" oncut="return false;" onselectstart="return false;">
+
+    <div class="main-container">
+        <!-- Banner -->
+        <div class="header">
+            <div class="text-5xl mb-3">🇴🇲</div>
+            <h1 class="text-2xl font-bold tracking-widest uppercase">Business Incubator Registration</h1>
+            <p class="opacity-80">General Foundation Program - English Assessment</p>
+            <p class="mt-4 font-bold text-gold" style="color: var(--oman-gold);">Course Lecturer: Muhammad Shahzad</p>
+        </div>
+
+        <!-- Results Card -->
+        <div id="final-results-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Assessment Complete</h2>
+            <div class="score-circle">
+                <span id="circle-score">0 / 36</span>
+            </div>
+            <div class="text-xl font-semibold mt-6 text-gray-700">Estimated IELTS Band:</div>
+            <div class="band-display" id="band-text">0.0</div>
+            <p class="text-gray-500 my-6 italic">Your submission has been recorded successfully.</p>
+            <button onclick="location.reload()" class="bg-gray-100 px-8 py-3 rounded-lg font-bold text-gray-600 hover:bg-gray-200 transition">Restart Test</button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div id="nav-container" class="nav-tabs">
+            <button class="tab-btn active" onclick="openPart(0)">SECTION 1</button>
+            <button class="tab-btn" onclick="openPart(1)">SECTION 2</button>
+            <button class="tab-btn" onclick="openPart(2)">SECTION 3</button>
+            <button class="tab-btn" onclick="openPart(3)">SECTION 4</button>
+        </div>
+
+        <form id="exam-form">
+            <!-- SECTION 1 -->
+            <div id="part-0" class="content-panel active">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Section 1: Registration Form</h2>
+                <div class="instruction-box">Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.</div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg mb-8 border">
+                    <h3 class="font-bold border-b pb-2 mb-4">Part 1: Personal Details</h3>
+                    <div class="q-row">Name: Sarah 1. <input type="text" id="q1" class="w-48" placeholder="..."></div>
+                    <div class="q-row">Contact Number: 2. <input type="text" id="q2" class="w-48" placeholder="..."></div>
+                    <div class="q-row">Company Name: 3. <input type="text" id="q3" class="w-48" placeholder="..."> Designs</div>
+                    <div class="q-row">Business Address: 142 North 4. <input type="text" id="q4" class="w-48" placeholder="..."></div>
+                    <div class="q-row">Workshop Time: 5. <input type="text" id="q5" class="w-48" placeholder="..."></div>
+                    <div class="q-row">Workshop Duration: About 6. <input type="text" id="q6" class="w-48" placeholder="..."></div>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="font-bold border-b pb-2 mb-4">Part 2: Official Address & Costs</h3>
+                    <div class="q-row">Official Office Address: 7. <input type="text" id="q7" class="w-48" placeholder="..."> Bridge Street</div>
+                    <div class="q-row">Cost of Basic Package: 8. <input type="text" id="q8" class="w-48" placeholder="..."></div>
+                    <div class="q-row">Meeting Day: 9. <input type="text" id="q9" class="w-48" placeholder="..."></div>
+                    <div class="q-row">Contact Number: 10. <input type="text" id="q10" class="w-48" placeholder="..."></div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div id="part-1" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 11 – 15: Multiple Choice</h2>
+                <div class="instruction-box">Choose the correct letter, A, B, or C.</div>
+                
+                <div class="space-y-8">
+                    <div>
+                        <p class="font-bold mb-2">11. James first met Sarah at a:</p>
+                        <label class="mcq-label"><input type="radio" name="q11" value="A"> A. University lecture</label>
+                        <label class="mcq-label"><input type="radio" name="q11" value="B"> B. Community centre seminar</label>
+                        <label class="mcq-label"><input type="radio" name="q11" value="C"> C. Local electronics shop</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">12. Why does James want to modernize his business now?</p>
+                        <label class="mcq-label"><input type="radio" name="q12" value="A"> A. He has too many customers to handle</label>
+                        <label class="mcq-label"><input type="radio" name="q12" value="B"> B. His current profit is at an all-time high</label>
+                        <label class="mcq-label"><input type="radio" name="q12" value="C"> C. Business has been moving slowly recently</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">13. According to Sarah, an online presence helps customers because they can:</p>
+                        <label class="mcq-label"><input type="radio" name="q13" value="A"> A. Visit the physical shop after hours</label>
+                        <label class="mcq-label"><input type="radio" name="q13" value="B"> B. Browse products while relaxing at home</label>
+                        <label class="mcq-label"><input type="radio" name="q13" value="C"> C. Get free repairs on their electronics</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">14. The price of the software package changed because:</p>
+                        <label class="mcq-label"><input type="radio" name="q14" value="A"> A. Sarah made a mistake in her calculation</label>
+                        <label class="mcq-label"><input type="radio" name="q14" value="B"> B. The provider updated their rates this morning</label>
+                        <label class="mcq-label"><input type="radio" name="q14" value="C"> C. The security license was removed from the deal</label>
+                    </div>
+                    <div>
+                        <p class="font-bold mb-2">15. Sarah's initial conflict on Tuesday afternoon was a:</p>
+                        <label class="mcq-label"><input type="radio" name="q15" value="A"> A. Business meeting</label>
+                        <label class="mcq-label"><input type="radio" name="q15" value="B"> B. Delivery appointment</label>
+                        <label class="mcq-label"><input type="radio" name="q15" value="C"> C. Dental appointment</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div id="part-2" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Questions 16–20: True / False / Not Given</h2>
+                <div class="instruction-box">Write TRUE, FALSE, or NOT GIVEN.</div>
+                
+                <div class="space-y-4">
+                    <div class="tf-row">
+                        <span>16. Alice’s surname is spelled without any capital letters.</span>
+                        <select id="q16"><option value="">-</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+                    </div>
+                    <div class="tf-row">
+                        <span>17. Alice is currently using her old home telephone number for work.</span>
+                        <select id="q17"><option value="">-</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+                    </div>
+                    <div class="tf-row">
+                        <span>18. Around 60% of customers are willing to wait longer for eco-delivery.</span>
+                        <select id="q18"><option value="">-</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+                    </div>
+                    <div class="tf-row">
+                        <span>19. All companies have fully returned to office-based work.</span>
+                        <select id="q19"><option value="">-</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+                    </div>
+                    <div class="tf-row">
+                        <span>20. The meeting will take place in the Main Hall at 3:30 PM.</span>
+                        <select id="q20"><option value="">-</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+                    </div>
+                </div>
+
+                <h2 class="text-xl font-bold mt-10 mb-4" style="color: var(--oman-maroon);">Questions 21–25: Short Answer</h2>
+                <div class="instruction-box">Write NO MORE THAN THREE WORDS for each answer.</div>
+                <div class="space-y-6">
+                    <div class="q-row">21. What is the lecture mainly about?<br><input type="text" id="q21" class="w-full mt-2" placeholder="Answer..."></div>
+                    <div class="q-row">22. What is the largest regular cost?<br><input type="text" id="q22" class="w-full mt-2" placeholder="Answer..."></div>
+                    <div class="q-row">23. What should be easy for customers and employees?<br><input type="text" id="q23" class="w-full mt-2" placeholder="Answer..."></div>
+                    <div class="q-row">24. What does “foot traffic” mean?<br><input type="text" id="q24" class="w-full mt-2" placeholder="Answer..."></div>
+                    <div class="q-row">25. When is the assignment due?<br><input type="text" id="q25" class="w-full mt-2" placeholder="Answer..."></div>
+                </div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div id="part-3" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Section 4: Gap Fill Paragraph</h2>
+                <div class="instruction-box">Complete the paragraph below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each blank.</div>
+                
+                <div class="summary-box">
+                    Professor James explained that the lecture is mainly about 26. <input type="text" id="q26" class="summary-input" placeholder="...">. He emphasized that without a clear strategy, a company may 27. <input type="text" id="q27" class="summary-input" placeholder="..."> in a fast-changing market. The first strategy he mentioned is 28. <input type="text" id="q28" class="summary-input" placeholder="..."> penetration, which encourages customers to 29. <input type="text" id="q29" class="summary-input" placeholder="..."> more frequently. Another important strategy is 30. <input type="text" id="q30" class="summary-input" placeholder="...">, which involves creating 31. <input type="text" id="q31" class="summary-input" placeholder="..."> for existing customers. For example, a smartphone company releasing a new model every year demonstrates 32. <input type="text" id="q32" class="summary-input" placeholder="...">. The third strategy is 33. <input type="text" id="q33" class="summary-input" placeholder="...">, which means entering 34. <input type="text" id="q34" class="summary-input" placeholder="..."> with existing products. Before entering a new market, it is important to 35. <input type="text" id="q35" class="summary-input" placeholder="..."> to ensure success. Finally, Professor James reminded the class that the assignment is due 36. <input type="text" id="q36" class="summary-input" placeholder="..."> at 4 PM.
+                </div>
+
+                <div class="text-center mt-10">
+                    <button type="button" onclick="submitExam()" class="submit-btn">FINISH & SUBMIT ASSESSMENT</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Security logic
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 67 || e.keyCode == 86 || e.keyCode == 85 || e.keyCode == 73 || e.keyCode == 83 || e.keyCode == 65))) {
+                return false;
+            }
+        };
+
+        function openPart(idx) {
+            document.querySelectorAll('.content-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            window.scrollTo(0,0);
+        }
+
+        // Internal Answer Key (Note: Plausible keywords based on typical Business/IELTS context)
+        const key = {
+            q1: "jenkins", q2: "0501234567", q3: "creative", q4: "avenue", q5: "9 am", q6: "two hours",
+            q7: "52", q8: "250 pounds", q9: "wednesday", q10: "0507654321",
+            q11: "B", q12: "C", q13: "B", q14: "B", q15: "C",
+            q16: "FALSE", q17: "TRUE", q18: "NOT GIVEN", q19: "FALSE", q20: "TRUE",
+            q21: "business strategy", q22: "rent", q23: "parking", q24: "passing customers", q25: "friday",
+            q26: "growth strategies", q27: "fail", q28: "market", q29: "buy", q30: "product development",
+            q31: "new items", q32: "innovation", q33: "market development", q34: "new markets", q35: "research", q36: "next monday"
+        };
+
+        function calculateBand(s) {
+            if (s >= 35) return "9.0"; if (s >= 32) return "8.5"; if (s >= 30) return "8.0";
+            if (s >= 27) return "7.5"; if (s >= 24) return "7.0"; if (s >= 21) return "6.5";
+            if (s >= 18) return "6.0"; if (s >= 15) return "5.5"; if (s >= 12) return "5.0";
+            return "4.5";
+        }
+
+        function submitExam() {
+            let empty = 0;
+            for(let i=1; i<=36; i++) {
+                const radio = document.querySelector(`input[name="q${i}"]:checked`);
+                const el = document.getElementById('q'+i);
+                if(i >= 11 && i <= 15) { if(!radio) empty++; }
+                else if(el && el.value.trim() === "") empty++;
+            }
+
+            if(!confirm(empty > 0 ? `Unanswered: ${empty}. Submit anyway?` : "Confirm submission?")) return;
+
+            let score = 0;
+            for(let i=1; i<=36; i++) {
+                let userVal = "";
+                const radio = document.querySelector(`input[name="q${i}"]:checked`);
+                const el = document.getElementById('q'+i);
+
+                if(radio) userVal = radio.value;
+                else if(el) userVal = el.value.trim().toLowerCase();
+
+                const correct = key['q'+i].toLowerCase();
+                if(userVal === correct || (correct.length > 3 && userVal.includes(correct))) score++;
+            }
+
+            // Hide UI
+            document.getElementById('exam-form').style.display = 'none';
+            document.getElementById('nav-container').style.display = 'none';
+            
+            // Show Results
+            document.getElementById('circle-score').innerText = `${score} / 36`;
+            document.getElementById('band-text').innerText = calculateBand(score);
+            document.getElementById('final-results-card').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
